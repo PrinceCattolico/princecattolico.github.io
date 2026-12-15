@@ -26,6 +26,15 @@ const REPO_COMMANDS = {
     ],
     codespaces: "https://codespaces.new/PrinceCattolico/HackathonPlus-Scout",
   },
+  "04": {
+    name: "Northampton-Job-Scout",
+    lines: [
+      "git clone https://github.com/PrinceCattolico/Northampton-Job-Scout.git",
+      "python -m venv .venv && pip install requests python-dotenv",
+      "python agent.py",
+    ],
+    codespaces: "https://codespaces.new/PrinceCattolico/Northampton-Job-Scout",
+  },
 };
 
 let activeKey = "01";

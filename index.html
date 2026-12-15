@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=2" />
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body>
   <div class="sheet">
@@ -27,7 +27,7 @@
           <h1>Prince Cattolico</h1>
           <p class="subtitle">Python &amp; SQL developer. Local-first tools and data scouts.</p>
         </div>
-        <span class="meta-line">3 repos &middot; Python 3 &middot; SQLite &middot; MIT</span>
+        <span class="meta-line">4 repos &middot; Python 3 &middot; SQLite &middot; MIT</span>
       </div>
     </header>
 
@@ -92,7 +92,7 @@
           </div>
         </article>
 
-        <article class="parts-row parts-row-last">
+        <article class="parts-row">
           <div class="col-repo repo-cell">
             <span class="row-num">03</span>
             <a class="repo-name" href="#spec-03">HackathonPlus-Scout</a>
@@ -114,6 +114,31 @@
             <span class="mobile-label">RUN</span>
             <a class="link-dark" href="https://github.com/PrinceCattolico/HackathonPlus-Scout" target="_blank" rel="noopener">GitHub &#8599;</a>
             <a class="link-signal" href="https://codespaces.new/PrinceCattolico/HackathonPlus-Scout" target="_blank" rel="noopener">Open in Codespaces &rarr;</a>
+          </div>
+        </article>
+
+        <article class="parts-row parts-row-last">
+          <div class="col-repo repo-cell">
+            <span class="row-num">04</span>
+            <a class="repo-name" href="#spec-04">Northampton-Job-Scout</a>
+            <span class="row-date">daily cron 09:00 UTC</span>
+          </div>
+          <div class="col-in cell-body">
+            <span class="mobile-label">IN</span>
+            Adzuna UK API (16km Northampton)
+          </div>
+          <div class="col-query cell-mono">
+            <span class="mobile-label">QUERY</span>
+            INSERT OR IGNORE INTO seen_jobs (id, title)
+          </div>
+          <div class="col-out cell-body">
+            <span class="mobile-label">OUT</span>
+            Discord job embeds + SQLite log
+          </div>
+          <div class="col-run run-links">
+            <span class="mobile-label">RUN</span>
+            <a class="link-dark" href="https://github.com/PrinceCattolico/Northampton-Job-Scout" target="_blank" rel="noopener">GitHub &#8599;</a>
+            <a class="link-signal" href="https://codespaces.new/PrinceCattolico/Northampton-Job-Scout" target="_blank" rel="noopener">Open in Codespaces &rarr;</a>
           </div>
         </article>
       </section>
@@ -198,6 +223,31 @@ Systems &amp; Data Scholarship      | $5,000  | 28d (soon)
             </div>
           </div>
         </article>
+
+        <article id="spec-04" class="spec-block">
+          <div class="spec-head">
+            <h2><span class="spec-num">04 /</span> Northampton-Job-Scout &mdash; Spec &amp; Output</h2>
+            <span class="spec-file">agent.py &middot; .github/workflows/daily.yml</span>
+          </div>
+          <div class="spec-grid">
+            <div class="spec-panel">
+              <span class="panel-label">QUERY</span>
+              <pre>CREATE TABLE IF NOT EXISTS seen_jobs (
+  id TEXT PRIMARY KEY,
+  title TEXT,
+  date_seen TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+SELECT 1 FROM seen_jobs WHERE id = ?;</pre>
+            </div>
+            <div class="spec-panel">
+              <span class="panel-label">STDOUT</span>
+              <pre>Checking for new Northampton part-time jobs (16km)...
+NEW JOB: Retail Assistant | Northampton | £12/hr
+NEW JOB: Cafe Team Member | Brackmills  | £22,000 - £24,000
+<span class="stdout-muted">Posted embeds to Discord · committed seen_jobs.db</span></pre>
+            </div>
+          </div>
+        </article>
       </section>
 
       <!-- Schema Index -->
@@ -224,6 +274,11 @@ Systems &amp; Data Scholarship      | $5,000  | 28d (soon)
             <span class="sc-cols mono-muted">fingerprint, category, deadline_date, prize_amount</span>
             <span class="sc-purpose">Deduplicated feed records synced to FTS5 index</span>
           </div>
+          <div class="schema-row">
+            <span class="sc-table mono-strong">seen_jobs</span>
+            <span class="sc-cols mono-muted">id, title, date_seen</span>
+            <span class="sc-purpose">Tracks sent Adzuna UK job alerts to prevent duplicates</span>
+          </div>
         </div>
       </section>
     </main>
@@ -237,6 +292,7 @@ Systems &amp; Data Scholarship      | $5,000  | 28d (soon)
             <button type="button" class="switch-btn active" data-repo="01" role="tab" aria-selected="true">01</button>
             <button type="button" class="switch-btn" data-repo="02" role="tab" aria-selected="false">02</button>
             <button type="button" class="switch-btn" data-repo="03" role="tab" aria-selected="false">03</button>
+            <button type="button" class="switch-btn" data-repo="04" role="tab" aria-selected="false">04</button>
             <button type="button" class="copy-cmd-btn" id="copy-cmd">Copy</button>
           </div>
         </div>
@@ -269,6 +325,6 @@ Systems &amp; Data Scholarship      | $5,000  | 28d (soon)
     </footer>
   </div>
 
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>
