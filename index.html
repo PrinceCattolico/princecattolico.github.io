@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=3" />
+  <link rel="stylesheet" href="style.css?v=4" />
 </head>
 <body>
   <div class="sheet">
@@ -27,7 +27,7 @@
           <h1>Prince Cattolico</h1>
           <p class="subtitle">Python &amp; SQL developer. Local-first tools and data scouts.</p>
         </div>
-        <span class="meta-line">4 repos &middot; Python 3 &middot; SQLite &middot; MIT</span>
+        <span class="meta-line">5 repos &middot; Python 3 &middot; SQLite &middot; FastAPI &middot; MIT</span>
       </div>
     </header>
 
@@ -117,7 +117,7 @@
           </div>
         </article>
 
-        <article class="parts-row parts-row-last">
+        <article class="parts-row">
           <div class="col-repo repo-cell">
             <span class="row-num">04</span>
             <a class="repo-name" href="#spec-04">Northampton-Job-Scout</a>
@@ -139,6 +139,31 @@
             <span class="mobile-label">RUN</span>
             <a class="link-dark" href="https://github.com/PrinceCattolico/Northampton-Job-Scout" target="_blank" rel="noopener">GitHub &#8599;</a>
             <a class="link-signal" href="https://codespaces.new/PrinceCattolico/Northampton-Job-Scout" target="_blank" rel="noopener">Open in Codespaces &rarr;</a>
+          </div>
+        </article>
+
+        <article class="parts-row parts-row-last">
+          <div class="col-repo repo-cell">
+            <span class="row-num">05</span>
+            <a class="repo-name" href="#spec-05">Salary-Bench-API</a>
+            <span class="row-date">FastAPI · Docker</span>
+          </div>
+          <div class="col-in cell-body">
+            <span class="mobile-label">IN</span>
+            salary CSVs + city COL index
+          </div>
+          <div class="col-query cell-mono">
+            <span class="mobile-label">QUERY</span>
+            PERCENT_RANK() OVER (PARTITION BY role_family, seniority)
+          </div>
+          <div class="col-out cell-body">
+            <span class="mobile-label">OUT</span>
+            Swagger /docs + offer rank JSON
+          </div>
+          <div class="col-run run-links">
+            <span class="mobile-label">RUN</span>
+            <a class="link-dark" href="https://github.com/PrinceCattolico/Salary-Bench-API" target="_blank" rel="noopener">GitHub &#8599;</a>
+            <a class="link-signal" href="https://codespaces.new/PrinceCattolico/Salary-Bench-API" target="_blank" rel="noopener">Open in Codespaces &rarr;</a>
           </div>
         </article>
       </section>
@@ -248,6 +273,29 @@ NEW JOB: Cafe Team Member | Brackmills  | £22,000 - £24,000
             </div>
           </div>
         </article>
+
+        <article id="spec-05" class="spec-block">
+          <div class="spec-head">
+            <h2><span class="spec-num">05 /</span> Salary-Bench-API &mdash; Spec &amp; Output</h2>
+            <span class="spec-file">sql/schema.sql &middot; POST /api/v1/compare &middot; /docs</span>
+          </div>
+          <div class="spec-grid">
+            <div class="spec-panel">
+              <span class="panel-label">QUERY</span>
+              <pre>SELECT city_name, col_index,
+       ROUND(AVG(total_comp_usd * (100.0 / col_index)), 0) AS col_adj_usd,
+       DENSE_RANK() OVER (ORDER BY AVG(col_adjusted_usd) DESC) AS rank
+FROM v_salary_normalized
+GROUP BY city_id;</pre>
+            </div>
+            <div class="spec-panel">
+              <span class="panel-label">STDOUT</span>
+              <pre>#1 Offer A | Northampton | GBP 42,000 | COL-Adj $102,577 | Post-Rent $26,060
+#2 Offer B | London      | GBP 58,000 | COL-Adj  $87,690 | Post-Rent $18,009
+<span class="stdout-muted">ETL Run #2 (sample_import.csv): read=3, inserted=3, skipped=0</span></pre>
+            </div>
+          </div>
+        </article>
       </section>
 
       <!-- Schema Index -->
@@ -279,6 +327,11 @@ NEW JOB: Cafe Team Member | Brackmills  | £22,000 - £24,000
             <span class="sc-cols mono-muted">id, title, date_seen</span>
             <span class="sc-purpose">Tracks sent Adzuna UK job alerts to prevent duplicates</span>
           </div>
+          <div class="schema-row">
+            <span class="sc-table mono-strong">salary_records / cities / etl_runs</span>
+            <span class="sc-cols mono-muted">role_family, seniority, city_id, base_salary_local, col_index</span>
+            <span class="sc-purpose">Normalized compensation, COL purchasing power &amp; ETL audit log</span>
+          </div>
         </div>
       </section>
     </main>
@@ -293,6 +346,7 @@ NEW JOB: Cafe Team Member | Brackmills  | £22,000 - £24,000
             <button type="button" class="switch-btn" data-repo="02" role="tab" aria-selected="false">02</button>
             <button type="button" class="switch-btn" data-repo="03" role="tab" aria-selected="false">03</button>
             <button type="button" class="switch-btn" data-repo="04" role="tab" aria-selected="false">04</button>
+            <button type="button" class="switch-btn" data-repo="05" role="tab" aria-selected="false">05</button>
             <button type="button" class="copy-cmd-btn" id="copy-cmd">Copy</button>
           </div>
         </div>
@@ -315,7 +369,7 @@ NEW JOB: Cafe Team Member | Brackmills  | £22,000 - £24,000
         </div>
         <div class="kv-row">
           <span class="kv-key">STACK</span>
-          <span class="kv-val">Python 3 &middot; SQLite / PostgreSQL &middot; Flask</span>
+          <span class="kv-val">Python 3 &middot; SQLite / PostgreSQL &middot; FastAPI &middot; Flask</span>
         </div>
         <div class="kv-row">
           <span class="kv-key">STATUS</span>
@@ -325,6 +379,6 @@ NEW JOB: Cafe Team Member | Brackmills  | £22,000 - £24,000
     </footer>
   </div>
 
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
