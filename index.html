@@ -3,171 +3,273 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Prince Cattolico — Python &amp; SQL Developer Portfolio</title>
-  <meta name="description" content="Open-source Python + SQL tools, data scouts, and lightweight web dashboards by Prince Cattolico." />
+  <title>Prince Cattolico — Python &amp; SQL Developer</title>
+  <meta name="description" content="Python & SQL developer building local-first tools and data scouts." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a class="brand" href="#top">Prince Cattolico</a>
-      <nav class="nav">
+  <div class="sheet">
+    <header class="header">
+      <nav class="nav" aria-label="Primary">
         <a href="#projects">Projects</a>
-        <a href="#stack">Tech Stack</a>
-        <a href="#principles">Architecture</a>
-        <a class="btn-nav" href="https://github.com/PrinceCattolico" target="_blank" rel="noopener">GitHub</a>
+        <a href="#specs">Specs</a>
+        <a href="#schema">Schema</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-strong" href="https://github.com/PrinceCattolico" target="_blank" rel="noopener">GitHub &#8599;</a>
       </nav>
-    </div>
-  </header>
 
-  <main id="top" class="container">
-    <section class="hero">
-      <span class="eyebrow">Open-Source Python &amp; SQL Portfolio</span>
-      <h1>Practical data scouts &amp; privacy-first tools built with <span class="accent">Python + SQL</span>.</h1>
-      <p class="lead">
-        I build clean, keyless-by-default developer utilities, relational SQL warehouses, and lightweight Flask dashboards
-        that anyone can clone and run locally—or launch straight in GitHub Codespaces.
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#projects">Explore Projects</a>
-        <a class="btn btn-secondary" href="https://github.com/PrinceCattolico" target="_blank" rel="noopener">View GitHub Profile</a>
-      </div>
-    </section>
-
-    <section id="projects" class="section">
-      <div class="section-head">
-        <div>
-          <h2>Featured Open-Source Repositories</h2>
-          <p class="muted">Every repo includes normalized SQL schemas, reusable analytics queries, unit tests, GitHub Actions CI, and one-click Codespaces.</p>
+      <div class="title-row">
+        <div class="title-block">
+          <h1>Prince Cattolico</h1>
+          <p class="subtitle">Python &amp; SQL developer. Local-first tools and data scouts.</p>
         </div>
-        <div class="filter-pills" role="group" aria-label="Filter projects">
-          <button class="pill active" data-filter="all">All</button>
-          <button class="pill" data-filter="career">Career</button>
-          <button class="pill" data-filter="scout">Scouts</button>
-        </div>
+        <span class="meta-line">3 repos &middot; Python 3 &middot; SQLite &middot; MIT</span>
       </div>
+    </header>
 
-      <div class="project-grid">
-        <article class="card" data-category="career">
-          <div class="card-top">
-            <span class="tag">Career &bull; SQL Warehouse</span>
-            <a href="https://github.com/PrinceCattolico/CS-Resume-Checker/actions/workflows/tests.yml" target="_blank" rel="noopener">
-              <img src="https://github.com/PrinceCattolico/CS-Resume-Checker/actions/workflows/tests.yml/badge.svg" alt="CS-Resume-Checker Tests" />
-            </a>
+    <main>
+      <!-- Full-width parts table -->
+      <section id="projects" class="parts-table" aria-label="Repositories">
+        <div class="parts-head" aria-hidden="true">
+          <span class="col-repo">REPO</span>
+          <span class="col-in">IN</span>
+          <span class="col-query">QUERY</span>
+          <span class="col-out">OUT</span>
+          <span class="col-run">RUN</span>
+        </div>
+
+        <article class="parts-row">
+          <div class="col-repo repo-cell">
+            <span class="row-num">01</span>
+            <a class="repo-name" href="#spec-01">CS-Resume-Checker</a>
+            <span class="row-date">commit Dec 2026</span>
           </div>
-          <h3>CS-Resume-Checker</h3>
-          <p>
-            Local ATS resume matcher &amp; skill-gap warehouse. Scores resumes against job descriptions using skill taxonomy matching,
-            cosine keyword similarity, and ATS structure checks—then aggregates top missing skills across all target roles in SQL.
-          </p>
-          <ul class="highlights">
-            <li>Normalized 6-table SQLite schema + <code>v_match_summary</code> view</li>
-            <li>SQL CTEs &amp; window functions: <code>DENSE_RANK()</code>, <code>ROW_NUMBER()</code>, <code>LAG()</code></li>
-            <li>CLI + Flask web dashboard + CSV &amp; JSON export</li>
-          </ul>
-          <div class="clone-box">
-            <code>git clone https://github.com/PrinceCattolico/CS-Resume-Checker.git</code>
-            <button class="copy-btn" data-copy="git clone https://github.com/PrinceCattolico/CS-Resume-Checker.git">Copy</button>
+          <div class="col-in cell-body">
+            <span class="mobile-label">IN</span>
+            resume.txt / .pdf + job posting
           </div>
-          <div class="card-links">
-            <a class="btn btn-primary" href="https://github.com/PrinceCattolico/CS-Resume-Checker" target="_blank" rel="noopener">View Repo</a>
-            <a class="btn btn-secondary" href="https://codespaces.new/PrinceCattolico/CS-Resume-Checker" target="_blank" rel="noopener">Open in Codespaces</a>
+          <div class="col-query cell-mono">
+            <span class="mobile-label">QUERY</span>
+            DENSE_RANK() OVER (ORDER BY overall_score DESC)
+          </div>
+          <div class="col-out cell-body">
+            <span class="mobile-label">OUT</span>
+            skill-gap table + CSV report
+          </div>
+          <div class="col-run run-links">
+            <span class="mobile-label">RUN</span>
+            <a class="link-dark" href="https://github.com/PrinceCattolico/CS-Resume-Checker" target="_blank" rel="noopener">GitHub &#8599;</a>
+            <a class="link-signal" href="https://codespaces.new/PrinceCattolico/CS-Resume-Checker" target="_blank" rel="noopener">Open in Codespaces &rarr;</a>
           </div>
         </article>
 
-        <article class="card" data-category="scout">
-          <div class="card-top">
-            <span class="tag">Deal Scout &bull; Window SQL</span>
-            <a href="https://github.com/PrinceCattolico/Game-Deal-Scout/actions/workflows/tests.yml" target="_blank" rel="noopener">
-              <img src="https://github.com/PrinceCattolico/Game-Deal-Scout/actions/workflows/tests.yml/badge.svg" alt="Game-Deal-Scout Tests" />
-            </a>
+        <article class="parts-row">
+          <div class="col-repo repo-cell">
+            <div class="num-tag-row">
+              <span class="row-num">02</span>
+              <span class="inline-tag">no API key</span>
+            </div>
+            <a class="repo-name" href="#spec-02">Game-Deal-Scout</a>
+            <span class="row-date">commit Dec 2026</span>
           </div>
-          <h3>Game-Deal-Scout</h3>
-          <p>
-            PC game discount &amp; price-history tracker powered by the keyless CheapShark Public API. Stores immutable time-series
-            price snapshots to separate genuine all-time lows from recycled discounts and triggers watchlist target alerts.
-          </p>
-          <ul class="highlights">
-            <li>Window-function analytics: <code>MIN() OVER</code> historical lows &amp; <code>LAG()</code> price deltas</li>
-            <li>Automated store leaderboard &amp; watchlist target-hit tracking</li>
-            <li>Inline SVG price-history sparklines + CLI &amp; Flask dashboard</li>
-          </ul>
-          <div class="clone-box">
-            <code>git clone https://github.com/PrinceCattolico/Game-Deal-Scout.git</code>
-            <button class="copy-btn" data-copy="git clone https://github.com/PrinceCattolico/Game-Deal-Scout.git">Copy</button>
+          <div class="col-in cell-body">
+            <span class="mobile-label">IN</span>
+            CheapShark live deals + watchlist
           </div>
-          <div class="card-links">
-            <a class="btn btn-primary" href="https://github.com/PrinceCattolico/Game-Deal-Scout" target="_blank" rel="noopener">View Repo</a>
-            <a class="btn btn-secondary" href="https://codespaces.new/PrinceCattolico/Game-Deal-Scout" target="_blank" rel="noopener">Open in Codespaces</a>
+          <div class="col-query cell-mono">
+            <span class="mobile-label">QUERY</span>
+            MIN(sale_price) OVER (PARTITION BY game_id)
+          </div>
+          <div class="col-out cell-body">
+            <span class="mobile-label">OUT</span>
+            all-time lows + SVG price chart
+          </div>
+          <div class="col-run run-links">
+            <span class="mobile-label">RUN</span>
+            <a class="link-dark" href="https://github.com/PrinceCattolico/Game-Deal-Scout" target="_blank" rel="noopener">GitHub &#8599;</a>
+            <a class="link-signal" href="https://codespaces.new/PrinceCattolico/Game-Deal-Scout" target="_blank" rel="noopener">Open in Codespaces &rarr;</a>
+          </div>
+        </article>
+
+        <article class="parts-row parts-row-last">
+          <div class="col-repo repo-cell">
+            <span class="row-num">03</span>
+            <a class="repo-name" href="#spec-03">HackathonPlus-Scout</a>
+            <span class="row-date">commit Dec 2026</span>
+          </div>
+          <div class="col-in cell-body">
+            <span class="mobile-label">IN</span>
+            public RSS / JSON feeds
+          </div>
+          <div class="col-query cell-mono">
+            <span class="mobile-label">QUERY</span>
+            opportunities_fts MATCH 'grant*'
+          </div>
+          <div class="col-out cell-body">
+            <span class="mobile-label">OUT</span>
+            urgency table + .ics file
+          </div>
+          <div class="col-run run-links">
+            <span class="mobile-label">RUN</span>
+            <a class="link-dark" href="https://github.com/PrinceCattolico/HackathonPlus-Scout" target="_blank" rel="noopener">GitHub &#8599;</a>
+            <a class="link-signal" href="https://codespaces.new/PrinceCattolico/HackathonPlus-Scout" target="_blank" rel="noopener">Open in Codespaces &rarr;</a>
+          </div>
+        </article>
+      </section>
+
+      <!-- Per-repo Spec & Output blocks -->
+      <section id="specs" class="specs-section" aria-label="Repository Specifications">
+        <article id="spec-01" class="spec-block">
+          <div class="spec-head">
+            <h2><span class="spec-num">01 /</span> CS-Resume-Checker &mdash; Spec &amp; Output</h2>
+            <span class="spec-file">sql/analytics.sql &middot; python -m ats_matcher gaps</span>
+          </div>
+          <div class="spec-grid">
+            <div class="spec-panel">
+              <span class="panel-label">QUERY</span>
+              <pre>SELECT s.canonical_name AS skill,
+       COUNT(DISTINCT ar.job_id) AS missing_in_jobs,
+       ROUND(AVG(ar.overall_score), 1) AS avg_score
+FROM match_skill_details msd
+JOIN active_runs ar ON ar.id = msd.match_run_id
+JOIN skills s ON s.id = msd.skill_id
+WHERE msd.status = 'missing'
+GROUP BY s.id
+ORDER BY missing_in_jobs DESC;</pre>
+            </div>
+            <div class="spec-panel">
+              <span class="panel-label">STDOUT</span>
+              <pre>Apache Airflow | data_engineering | 2/3 jobs | avg 47.5
+dbt            | data_engineering | 2/3 jobs | avg 47.5
+Docker         | devops           | 2/3 jobs | avg 54.2
+<span class="stdout-muted">pytest         | testing          | 2/3 jobs | avg 54.2</span></pre>
+            </div>
           </div>
         </article>
 
-        <article class="card" data-category="scout career">
-          <div class="card-top">
-            <span class="tag">Opportunity Scout &bull; FTS5</span>
-            <a href="https://github.com/PrinceCattolico/HackathonPlus-Scout/actions/workflows/tests.yml" target="_blank" rel="noopener">
-              <img src="https://github.com/PrinceCattolico/HackathonPlus-Scout/actions/workflows/tests.yml/badge.svg" alt="HackathonPlus-Scout Tests" />
-            </a>
+        <article id="spec-02" class="spec-block">
+          <div class="spec-head">
+            <h2><span class="spec-num">02 /</span> Game-Deal-Scout &mdash; Spec &amp; Output</h2>
+            <span class="spec-file">sql/analytics.sql &middot; python -m deal_scout deals</span>
           </div>
-          <h3>HackathonPlus-Scout</h3>
-          <p>
-            Aggregator and deadline radar for hackathons, grants, scholarships, fellowships, and open-source bounties.
-            Features instant SQLite FTS5 full-text search, SHA-256 feed deduplication, and RFC-5545 <code>.ics</code> calendar exports.
-          </p>
-          <ul class="highlights">
-            <li>SQLite <strong>FTS5</strong> virtual table synced automatically via SQL triggers</li>
-            <li>Deadline urgency countdowns &amp; category funding-pool analytics</li>
-            <li>One-click <code>.ics</code> export with 3-day calendar reminders</li>
-          </ul>
-          <div class="clone-box">
-            <code>git clone https://github.com/PrinceCattolico/HackathonPlus-Scout.git</code>
-            <button class="copy-btn" data-copy="git clone https://github.com/PrinceCattolico/HackathonPlus-Scout.git">Copy</button>
-          </div>
-          <div class="card-links">
-            <a class="btn btn-primary" href="https://github.com/PrinceCattolico/HackathonPlus-Scout" target="_blank" rel="noopener">View Repo</a>
-            <a class="btn btn-secondary" href="https://codespaces.new/PrinceCattolico/HackathonPlus-Scout" target="_blank" rel="noopener">Open in Codespaces</a>
+          <div class="spec-grid">
+            <div class="spec-panel">
+              <span class="panel-label">QUERY</span>
+              <pre>SELECT title, sale_price,
+       MIN(sale_price) OVER (PARTITION BY game_id) AS historical_low,
+       sale_price - LAG(sale_price) OVER (
+         PARTITION BY game_id, store_id ORDER BY captured_at
+       ) AS delta
+FROM price_snapshots;</pre>
+            </div>
+            <div class="spec-panel">
+              <span class="panel-label">STDOUT</span>
+              <pre>Hades          | Steam | $8.74  | ATL: YES | -3.75
+Slay the Spire | Fanat | $6.24  | ATL: YES | -3.75
+Disco Elysium  | GOG   | $9.99  | ATL: YES | -6.00
+<span class="stdout-muted">Hollow Knight  | Steam | $10.49 | ATL: no  | +3.00</span></pre>
+            </div>
           </div>
         </article>
-      </div>
-    </section>
 
-    <section id="stack" class="section">
-      <h2>Core Stack</h2>
-      <div class="chip-grid">
-        <span class="chip">Python 3.11+</span>
-        <span class="chip">SQL (CTEs, Window Functions, Views)</span>
-        <span class="chip">SQLite &amp; FTS5</span>
-        <span class="chip">PostgreSQL</span>
-        <span class="chip">Flask</span>
-        <span class="chip">REST APIs &amp; ETL</span>
-        <span class="chip">Git &amp; GitHub Actions CI</span>
-        <span class="chip">GitHub Codespaces</span>
-        <span class="chip">HTML / CSS / JS</span>
-      </div>
-    </section>
+        <article id="spec-03" class="spec-block">
+          <div class="spec-head">
+            <h2><span class="spec-num">03 /</span> HackathonPlus-Scout &mdash; Spec &amp; Output</h2>
+            <span class="spec-file">sql/analytics.sql &middot; python -m opp_scout search "python"</span>
+          </div>
+          <div class="spec-grid">
+            <div class="spec-panel">
+              <span class="panel-label">QUERY</span>
+              <pre>SELECT title, category, prize_amount, deadline_date, urgency
+FROM v_opportunities_enriched
+WHERE id IN (
+  SELECT rowid FROM opportunities_fts
+  WHERE opportunities_fts MATCH '"python"*'
+)
+ORDER BY deadline_date ASC;</pre>
+            </div>
+            <div class="spec-panel">
+              <span class="panel-label">STDOUT</span>
+              <pre>Global Open Data &amp; AI Hackathon | $25,000 | 6d (urgent)
+Open Banking SQLite Bounty      | $3,500  | 12d (soon)
+Systems &amp; Data Scholarship      | $5,000  | 28d (soon)
+<span class="stdout-muted">Exported 6 deadlines -&gt; exports/saved_deadlines.ics</span></pre>
+            </div>
+          </div>
+        </article>
+      </section>
 
-    <section id="principles" class="section">
-      <h2>How My Repos Are Engineered</h2>
-      <div class="pillar-grid">
-        <div class="pillar">
-          <h3>Zero-Leak Secret Hygiene</h3>
-          <p>No hardcoded API keys—ever. Keyless public APIs by default, strict <code>.gitignore</code> rules, and <code>.env.example</code> templates for optional user keys.</p>
+      <!-- Schema Index -->
+      <section id="schema" class="schema-section" aria-label="Schema Index">
+        <h2>Schema Index</h2>
+        <div class="schema-table">
+          <div class="schema-head" aria-hidden="true">
+            <span class="sc-table">TABLE</span>
+            <span class="sc-cols">KEY COLUMNS</span>
+            <span class="sc-purpose">ROW PURPOSE</span>
+          </div>
+          <div class="schema-row">
+            <span class="sc-table mono-strong">match_runs / match_skill_details</span>
+            <span class="sc-cols mono-muted">resume_id, job_id, overall_score, status</span>
+            <span class="sc-purpose">Stores every ATS score and missing skill gap</span>
+          </div>
+          <div class="schema-row">
+            <span class="sc-table mono-strong">price_snapshots / watchlist</span>
+            <span class="sc-cols mono-muted">game_id, store_id, sale_price, captured_at</span>
+            <span class="sc-purpose">Immutable price log for true all-time-low checks</span>
+          </div>
+          <div class="schema-row">
+            <span class="sc-table mono-strong">opportunities / opportunities_fts</span>
+            <span class="sc-cols mono-muted">fingerprint, category, deadline_date, prize_amount</span>
+            <span class="sc-purpose">Deduplicated feed records synced to FTS5 index</span>
+          </div>
         </div>
-        <div class="pillar">
-          <h3>SQL Front &amp; Center</h3>
-          <p>Every repository ships a dedicated <code>sql/</code> folder with normalized DDL (<code>schema.sql</code>), demo seed data (<code>seed.sql</code>), and analytical SQL queries (<code>analytics.sql</code>).</p>
+      </section>
+    </main>
+
+    <!-- Run Locally + Contact key-value table -->
+    <footer id="contact" class="footer">
+      <div class="run-locally">
+        <div class="run-head">
+          <span class="panel-label">RUN LOCALLY</span>
+          <div class="repo-switcher" role="tablist" aria-label="Select repository commands">
+            <button type="button" class="switch-btn active" data-repo="01" role="tab" aria-selected="true">01</button>
+            <button type="button" class="switch-btn" data-repo="02" role="tab" aria-selected="false">02</button>
+            <button type="button" class="switch-btn" data-repo="03" role="tab" aria-selected="false">03</button>
+            <button type="button" class="copy-cmd-btn" id="copy-cmd">Copy</button>
+          </div>
         </div>
-        <div class="pillar">
-          <h3>Tested Across Python Versions</h3>
-          <p>Automated GitHub Actions pipelines run unit tests and Flask route checks across Python 3.11, 3.12, and 3.13 on every commit.</p>
+        <div class="cmd-lines" id="cmd-lines">
+          <div class="cmd-line"><span class="cmd-idx">01</span><span>git clone https://github.com/PrinceCattolico/CS-Resume-Checker.git</span></div>
+          <div class="cmd-line"><span class="cmd-idx">02</span><span>python -m venv .venv &amp;&amp; pip install -r requirements.txt</span></div>
+          <div class="cmd-line"><span class="cmd-idx">03</span><span>python -m ats_matcher seed &amp;&amp; python -m ats_matcher web</span></div>
+        </div>
+        <a class="link-signal run-cs-link" id="run-cs-link" href="https://codespaces.new/PrinceCattolico/CS-Resume-Checker" target="_blank" rel="noopener">Open CS-Resume-Checker in Codespaces &rarr;</a>
+      </div>
+
+      <div class="kv-table">
+        <div class="kv-row">
+          <span class="kv-key">EMAIL</span>
+          <a class="kv-val" href="mailto:devoxwork@gmail.com">devoxwork@gmail.com</a>
+        </div>
+        <div class="kv-row">
+          <span class="kv-key">GITHUB</span>
+          <a class="kv-val" href="https://github.com/PrinceCattolico" target="_blank" rel="noopener">github.com/PrinceCattolico &#8599;</a>
+        </div>
+        <div class="kv-row">
+          <span class="kv-key">STACK</span>
+          <span class="kv-val">Python 3 &middot; SQLite / PostgreSQL &middot; Flask</span>
+        </div>
+        <div class="kv-row">
+          <span class="kv-key">STATUS</span>
+          <span class="kv-val kv-signal">Open to CS &amp; Data Engineering roles</span>
         </div>
       </div>
-    </section>
-  </main>
-
-  <footer class="footer container">
-    <p>&copy; 2026 Prince Cattolico &bull; Hosted free on GitHub Pages</p>
-  </footer>
+    </footer>
+  </div>
 
   <script src="script.js"></script>
 </body>

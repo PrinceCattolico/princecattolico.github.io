@@ -1,28 +1,77 @@
-document.querySelectorAll(".pill").forEach((btn) => {
+const REPO_COMMANDS = {
+  "01": {
+    name: "CS-Resume-Checker",
+    lines: [
+      "git clone https://github.com/PrinceCattolico/CS-Resume-Checker.git",
+      "python -m venv .venv && pip install -r requirements.txt",
+      "python -m ats_matcher seed && python -m ats_matcher web",
+    ],
+    codespaces: "https://codespaces.new/PrinceCattolico/CS-Resume-Checker",
+  },
+  "02": {
+    name: "Game-Deal-Scout",
+    lines: [
+      "git clone https://github.com/PrinceCattolico/Game-Deal-Scout.git",
+      "python -m venv .venv && pip install -r requirements.txt",
+      "python -m deal_scout seed && python -m deal_scout web",
+    ],
+    codespaces: "https://codespaces.new/PrinceCattolico/Game-Deal-Scout",
+  },
+  "03": {
+    name: "HackathonPlus-Scout",
+    lines: [
+      "git clone https://github.com/PrinceCattolico/HackathonPlus-Scout.git",
+      "python -m venv .venv && pip install -r requirements.txt",
+      "python -m opp_scout seed && python -m opp_scout web",
+    ],
+    codespaces: "https://codespaces.new/PrinceCattolico/HackathonPlus-Scout",
+  },
+};
+
+let activeKey = "01";
+const cmdLinesEl = document.getElementById("cmd-lines");
+const csLinkEl = document.getElementById("run-cs-link");
+const copyBtn = document.getElementById("copy-cmd");
+
+function renderCommands(key) {
+  activeKey = key;
+  const spec = REPO_COMMANDS[key];
+  if (!spec || !cmdLinesEl || !csLinkEl) return;
+
+  cmdLinesEl.innerHTML = spec.lines
+    .map(
+      (line, idx) =>
+        `<div class="cmd-line"><span class="cmd-idx">0${idx + 1}</span><span>${line}</span></div>`
+    )
+    .join("");
+
+  csLinkEl.href = spec.codespaces;
+  csLinkEl.textContent = `Open ${spec.name} in Codespaces \u2192`;
+}
+
+document.querySelectorAll(".switch-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
-    document.querySelectorAll(".pill").forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
-    const filter = btn.dataset.filter;
-    document.querySelectorAll(".project-grid .card").forEach((card) => {
-      const cats = (card.dataset.category || "").split(" ");
-      const visible = filter === "all" || cats.includes(filter);
-      card.classList.toggle("hidden", !visible);
+    document.querySelectorAll(".switch-btn").forEach((b) => {
+      b.classList.remove("active");
+      b.setAttribute("aria-selected", "false");
     });
+    btn.classList.add("active");
+    btn.setAttribute("aria-selected", "true");
+    renderCommands(btn.dataset.repo);
   });
 });
 
-document.querySelectorAll(".copy-btn").forEach((btn) => {
-  btn.addEventListener("click", async () => {
-    const text = btn.dataset.copy || "";
+if (copyBtn) {
+  copyBtn.addEventListener("click", async () => {
+    const text = REPO_COMMANDS[activeKey].lines.join("\n");
     try {
       await navigator.clipboard.writeText(text);
-      const prev = btn.textContent;
-      btn.textContent = "Copied!";
+      copyBtn.textContent = "Copied";
       setTimeout(() => {
-        btn.textContent = prev;
+        copyBtn.textContent = "Copy";
       }, 1400);
     } catch {
-      btn.textContent = "Select & Copy";
+      copyBtn.textContent = "Select text";
     }
   });
-});
+}
