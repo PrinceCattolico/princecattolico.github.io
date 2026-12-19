@@ -1,30 +1,30 @@
 const REPO_COMMANDS = {
   "01": {
-    name: "CS-Resume-Checker",
+    name: "cs-resume-Checker",
     lines: [
-      "git clone https://github.com/PrinceCattolico/CS-Resume-Checker.git",
+      "git clone https://github.com/PrinceCattolico/cs-resume-Checker.git",
       "python -m venv .venv && pip install -r requirements.txt",
       "python -m ats_matcher seed && python -m ats_matcher web",
     ],
-    codespaces: "https://codespaces.new/PrinceCattolico/CS-Resume-Checker",
+    codespaces: "https://codespaces.new/PrinceCattolico/cs-resume-Checker",
   },
   "02": {
-    name: "Game-Deal-Scout",
+    name: "gamedealer",
     lines: [
-      "git clone https://github.com/PrinceCattolico/Game-Deal-Scout.git",
+      "git clone https://github.com/PrinceCattolico/gamedealer.git",
       "python -m venv .venv && pip install -r requirements.txt",
       "python -m deal_scout seed && python -m deal_scout web",
     ],
-    codespaces: "https://codespaces.new/PrinceCattolico/Game-Deal-Scout",
+    codespaces: "https://codespaces.new/PrinceCattolico/gamedealer",
   },
   "03": {
-    name: "HackathonPlus-Scout",
+    name: "hackathonplus",
     lines: [
-      "git clone https://github.com/PrinceCattolico/HackathonPlus-Scout.git",
+      "git clone https://github.com/PrinceCattolico/hackathonplus.git",
       "python -m venv .venv && pip install -r requirements.txt",
       "python -m opp_scout seed && python -m opp_scout web",
     ],
-    codespaces: "https://codespaces.new/PrinceCattolico/HackathonPlus-Scout",
+    codespaces: "https://codespaces.new/PrinceCattolico/hackathonplus",
   },
   "04": {
     name: "Northampton-Job-Scout",
