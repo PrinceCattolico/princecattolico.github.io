@@ -36,13 +36,13 @@ const REPO_COMMANDS = {
     codespaces: "https://codespaces.new/PrinceCattolico/employmentfinder",
   },
   "05": {
-    name: "Salary-Bench-API",
+    name: "csmoneybenchmrk",
     lines: [
-      "git clone https://github.com/PrinceCattolico/Salary-Bench-API.git",
+      "git clone https://github.com/PrinceCattolico/csmoneybenchmrk.git",
       "python -m venv .venv && pip install -r requirements.txt",
       "python -m salary_bench seed && python -m salary_bench serve",
     ],
-    codespaces: "https://codespaces.new/PrinceCattolico/Salary-Bench-API",
+    codespaces: "https://codespaces.new/PrinceCattolico/csmoneybenchmrk",
   },
 };
 

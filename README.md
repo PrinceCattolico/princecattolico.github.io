@@ -6,4 +6,4 @@ Source for my free GitHub Pages portfolio at **https://princecattolico.github.io
 - [gamedealer](https://github.com/PrinceCattolico/gamedealer)
 - [hackathonplus](https://github.com/PrinceCattolico/hackathonplus)
 - [employmentfinder](https://github.com/PrinceCattolico/employmentfinder)
-- [Salary-Bench-API](https://github.com/PrinceCattolico/Salary-Bench-API)
+- [csmoneybenchmrk](https://github.com/PrinceCattolico/csmoneybenchmrk)
